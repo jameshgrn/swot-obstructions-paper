@@ -1,0 +1,10 @@
+column,type,units,description,missing_values,values_or_notes
+facility_id,string,identifier,"Facility identifier combining office, site name and DL-GROD ID.",,
+dl_grod_id,string,identifier,Original DL-GROD identifier.,,
+swot_granule_id,string,identifier,SWOT acquisition product identifier.,,
+head_estimator,string,estimator label,Measurement pathway used for the reported SWOT head.,,River-profile estimator or Lake-pool estimator.
+swot_head_m,number,m,SWOT hydraulic head from horizontal projection.,,
+profile_projection_head_m,number,m,Alternative head from fitted upstream and downstream water-surface profiles.,Blank: unavailable.,
+gauge_head_m,number,m,Matched gauge pool elevation minus tailwater elevation.,,
+error_m,number,m,SWOT head minus gauge head. Positive values indicate overestimation.,,
+absolute_error_m,number,m,Absolute value of error_m.,,

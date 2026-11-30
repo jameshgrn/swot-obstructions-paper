@@ -1,0 +1,9 @@
+snapped_node_id,dl_grod_id,survivor_dl_grod_id,action
+23261000940024,29379,9347,collapse_same_node
+23261000940024,9347,9347,retain_survivor
+41301104160074,23186,23186,retain_survivor
+41301104160074,23184,23186,collapse_same_node
+43110000260024,24335,24335,retain_survivor
+43110000260024,24332,24335,collapse_same_node
+45403600580014,13073,13073,retain_survivor
+45403600580014,13072,13073,collapse_same_node

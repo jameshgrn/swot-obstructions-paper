@@ -1,0 +1,9 @@
+column,type,units,description,missing_values,values_or_notes
+record_id,string,identifier,Record identifier in the source evidence or calibration table.,,
+facility_id,string,identifier,Facility identifier used to group repeated height-calibration records.,,
+calibration_source,string,dataset label,"Calibration source: SWOT–GDW, CWMS–NID, Michigan, or Wisconsin.",,
+hydraulic_head_m,number,m,Hydraulic-head value used by this table. The source and measurement definition are retained in the associated source fields.,,
+structural_height_m,number,m,Reported physical height paired with hydraulic_head_m for calibration; height_definition records the source height definition.,,
+height_definition,string,source definition,Physical height definition recorded by the calibration source.,,
+head_definition,string,source definition,Hydraulic-head definition recorded by the calibration source.,,
+residual_fold,integer,index,Facility-grouped fold used for five-fold cross-fitted residuals.,,Values 0–4.

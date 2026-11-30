@@ -1,0 +1,5 @@
+column,type,units,description,missing_values,values_or_notes
+height_threshold_m,number,m,Structural-height threshold. The scenario removes obstructions strictly below this height.,,
+median_reachable_length_p05_km,number,km,Fifth percentile across realizations of the median reachable length across river segments.,,
+median_reachable_length_p50_km,number,km,50th percentile across realizations of the median reachable length across river segments.,,
+median_reachable_length_p95_km,number,km,95th percentile across realizations of the median reachable length across river segments.,,

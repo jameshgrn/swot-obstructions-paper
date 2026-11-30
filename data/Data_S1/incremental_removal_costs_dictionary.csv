@@ -1,0 +1,12 @@
+column,type,units,description,missing_values,values_or_notes
+lower_height_m,number,m,Inclusive lower structural-height boundary of the added band.,,
+upper_height_m,number,m,Exclusive upper structural-height boundary of the added band.,,
+incremental_cost_p05_usd_2020,number,2020 market USD,Fifth percentile of added removal cost.,,
+incremental_cost_p50_usd_2020,number,2020 market USD,Median of added removal cost.,,
+incremental_cost_p95_usd_2020,number,2020 market USD,95th percentile of added removal cost.,,
+incremental_global_recovery_p05_pct,number,percentage points of global G_all,Fifth percentile of added global connectivity recovery.,,
+incremental_global_recovery_p50_pct,number,percentage points of global G_all,Median of added global connectivity recovery.,,
+incremental_global_recovery_p95_pct,number,percentage points of global G_all,95th percentile of added global connectivity recovery.,,
+incremental_cost_per_recovery_point_p05_usd_2020,number,2020 market USD per percentage point of global G_all,Fifth percentile of added removal cost per global recovery point.,,
+incremental_cost_per_recovery_point_p50_usd_2020,number,2020 market USD per percentage point of global G_all,Median of added removal cost per global recovery point.,,
+incremental_cost_per_recovery_point_p95_usd_2020,number,2020 market USD per percentage point of global G_all,95th percentile of added removal cost per global recovery point.,,

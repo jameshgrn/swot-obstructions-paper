@@ -1,0 +1,10 @@
+column,type,units,description,missing_values,values_or_notes
+head_bin,string,head band,Hydraulic-head interval for the independent GDW match comparison.,,
+bin_left_m,number,m,Inclusive lower hydraulic-head boundary.,,
+bin_right_m,number,m,Exclusive upper hydraulic-head boundary. Blank means no upper limit.,Blank: no upper limit.,
+measurement_count,integer,count,Number of measured obstructions in the hydraulic-head bin.,,
+matched_count,integer,count,Number of measured obstructions in the bin with an independent GDW match.,,Independent means the GDW record's original source is independent of GROD.
+matched_pct,number,%,100 * matched_count / measurement_count.,,
+matched_p05_pct,number,%,Fifth percentile of matched_pct across saved pass resamples.,,
+matched_p50_pct,number,%,Median matched_pct across saved pass resamples.,,
+matched_p95_pct,number,%,95th percentile of matched_pct across saved pass resamples.,,

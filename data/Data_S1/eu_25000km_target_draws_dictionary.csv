@@ -1,0 +1,6 @@
+column,type,units,description,missing_values,values_or_notes
+simulation_id,integer,identifier,Identifier of the joint simulation.,,
+removal_cost_usd_2020,number,2020 market USD,"Total modeled removal cost at the 25,000 km target crossing.",,
+removed_count,integer,count,Number of obstructions selected for removal at the target crossing.,,
+maximum_removed_height_m,number,m,Structural height of the tallest selected obstruction in the simulation.,,
+joined_length_km,number,km,"Unique EU-clipped original-fragment length joined at the target crossing, including any overshoot.",,

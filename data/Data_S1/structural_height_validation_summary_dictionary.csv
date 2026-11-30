@@ -1,0 +1,7 @@
+column,type,units,description,missing_values,values_or_notes
+calibration_source,string,dataset label,"Calibration source label, or All for the pooled result.",,
+tested_facility_count,integer,count,"Distinct tested facilities, counted once across validation repeats.",,
+validation_row_count,integer,count,"Number of validation rows, including repeated test appearances.",,
+facility_weighted_coverage_pct,number,%,Coverage averaged first across repeated outcomes within each facility and then equally across facilities.,,
+median_row_width_factor,number,dimensionless,Median of upper interval bound divided by lower bound across saved test-record appearances.,,
+geometric_mean_facility_width_factor,number,dimensionless,"Exponential of mean log(upper bound/lower bound), averaged within each facility and then equally across facilities.",,

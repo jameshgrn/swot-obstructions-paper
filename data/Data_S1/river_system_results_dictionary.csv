@@ -1,0 +1,19 @@
+column,type,units,description,missing_values,values_or_notes
+subnetwork_id,string,identifier,SWORD v17c connected-component identifier linking to subnetwork_id in the obstruction and segment tables.,,
+river_name,string,river name,SWORD trunk-river name associated with this subnetwork.,Blank where no name is available.,
+network_length_km,number,km,Total mapped physical channel length in the subnetwork.,,
+obstruction_count,integer,count,"Number of retained network obstructions in the subnetwork, including those above the removal threshold.",,
+global_recovery_p05_pct,number,percentage points of global G_all,Fifth percentile of the subnetwork's contribution to global recoverable connectivity.,,
+global_recovery_p50_pct,number,percentage points of global G_all,Median of the subnetwork's contribution to global recoverable connectivity.,,
+global_recovery_p95_pct,number,percentage points of global G_all,95th percentile of the subnetwork's contribution to global recoverable connectivity.,,
+removal_cost_p05_usd_2020,number,2020 market USD,Fifth percentile of total removal cost in the subnetwork.,,
+removal_cost_p50_usd_2020,number,2020 market USD,Median of total removal cost in the subnetwork.,,
+removal_cost_p95_usd_2020,number,2020 market USD,95th percentile of total removal cost in the subnetwork.,,
+cost_per_recovery_point_p05_billion_usd_2020,mixed,billion 2020 market USD per percentage point of G_all,Fifth percentile of the within-simulation removal cost per global recovery point.,Blank when all simulated ratios are undefined.,The literal infinite denotes an infinite ratio quantile. See README.md.
+cost_per_recovery_point_p50_billion_usd_2020,mixed,billion 2020 market USD per percentage point of G_all,Median of the within-simulation removal cost per global recovery point.,Blank when all simulated ratios are undefined.,The literal infinite denotes an infinite ratio quantile. See README.md.
+cost_per_recovery_point_p95_billion_usd_2020,mixed,billion 2020 market USD per percentage point of G_all,95th percentile of the within-simulation removal cost per global recovery point.,Blank when all simulated ratios are undefined.,The literal infinite denotes an infinite ratio quantile. See README.md.
+removed_count_p05,number,count,Fifth percentile of the number of obstructions selected for removal in the subnetwork.,,Interpolated count quantiles may be fractional.
+removed_count_p50,number,count,Median of the number of obstructions selected for removal in the subnetwork.,,Interpolated count quantiles may be fractional.
+removed_count_p95,number,count,95th percentile of the number of obstructions selected for removal in the subnetwork.,,Interpolated count quantiles may be fractional.
+probability_no_removals,number,"fraction, 0–1",Fraction of simulations in which no obstructions are selected for removal in the subnetwork.,,
+probability_no_recovery_with_removals,number,"fraction, 0–1",Fraction of simulations with selected removals but no positive connectivity recovery in the subnetwork.,,

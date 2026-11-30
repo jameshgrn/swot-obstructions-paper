@@ -1,0 +1,8 @@
+column,type,units,description,missing_values,values_or_notes
+predictor,string,field name,Cost-model predictor varied for this response.,,Predictor names are defined in README.md.
+units,string,unit label,Physical unit of predictor_value and reference_predictor_value.,,
+predictor_value,number,predictor-specific,Predictor value at the saved response-curve point.,,Unit given by units.
+curve_type,string,series label,Individual fitted-model response or the geometric mean of the five model responses.,,ridge_member = individual model. five_member_geometric_mean = combined response.
+ridge_penalty,number,dimensionless penalty,Ridge penalty identifying the individual fitted model.,Not applicable to five_member_geometric_mean.,
+relative_modeled_cost,number,dimensionless,"Modeled cost divided by modeled cost at reference_predictor_value, with other predictors fixed.",,
+reference_predictor_value,number,predictor-specific,Median predictor value used as the response normalization reference.,,Unit given by units.

@@ -1,0 +1,6 @@
+column,type,units,description,missing_values,values_or_notes
+omitted_project_id,string,identifier,Cost-evidence project excluded from model fitting.,,Matches project_id in the removal-cost records.
+height_threshold_m,number,m,"Structural-height cutoff for the removal program, in meters.",,Includes obstructions with height strictly below height_threshold_m.
+full_fit_cost_usd_2020,number,2020 market USD,Total global removal-program cost using the full fitted cost model.,,Central structural heights and the removal program are held fixed across project omissions.
+leave_project_out_cost_usd_2020,number,2020 market USD,Cost of the same removal program using the model fitted without the named project's cost records.,,Central structural heights and the removal program are held fixed across project omissions.
+cost_change_pct,number,% relative change,Signed percentage change from full_fit_cost_usd_2020.,,100 * (leave_project_out_cost_usd_2020 / full_fit_cost_usd_2020 - 1). Positive values indicate higher projected cost after omission.

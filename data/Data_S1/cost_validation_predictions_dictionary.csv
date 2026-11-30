@@ -1,0 +1,10 @@
+column,type,units,description,missing_values,values_or_notes
+validation_scheme,string,scheme label,Validation scheme that produced this held-out prediction.,,Codes are defined in README.md.
+record_id,string,identifier,Cost-record identifier linking to record_id in removal_cost_records.csv.,,
+project_id,string,identifier,Removal-project identifier used to keep related records together during validation.,,Matches project_id in removal_cost_records.csv.
+evaluation_weight,number,dimensionless,Saved inherited weight for weighted validation diagnostics.,,Distinct from the final-model fitting_weight. Benchmark weights are one.
+country,string,country name,Country assigned to the cost record.,,
+validation_repeat,integer,index,Repeat index within the validation scheme.,,Cross-validation: 0–4. Other schemes: 0.
+validation_fold,integer,index,Fold or project-holdout index within the validation scheme and repeat.,,Cross-validation: 0–9. External project holdouts: 0–86. Benchmark: 0.
+reported_cost_usd_2020,number,2020 market USD,Reported or allocated record-level cost used as the validation target.,,Not necessarily an independently reported whole-project total.
+predicted_cost_usd_2020,number,2020 market USD,Held-out predicted cost for this record.,,

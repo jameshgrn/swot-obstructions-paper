@@ -1,0 +1,16 @@
+column,type,units,description,missing_values,values_or_notes
+bin_id,string,identifier,Hydraulic-head bin identifier.,,
+record_count,integer,count,Calibration records in the bin.,,
+facility_count,integer,count,Distinct facilities contributing records to the bin.,,
+facility_weight_sum,number,dimensionless,Sum of record weights in the bin. Each facility has total weight one across all its calibration records.,,May be fractional.
+hydraulic_head_min_m,number,m,Observed minimum hydraulic head in the bin.,,
+hydraulic_head_q25_m,number,m,Facility-weighted 25th percentile of hydraulic head in the bin.,,
+hydraulic_head_median_m,number,m,Facility-weighted median hydraulic head in the bin.,,
+hydraulic_head_q75_m,number,m,Facility-weighted 75th percentile of hydraulic head in the bin.,,
+hydraulic_head_max_m,number,m,Observed maximum hydraulic head in the bin.,,
+structural_height_q25_m,number,m,Facility-weighted 25th percentile of reported structural height in the bin.,,
+structural_height_median_m,number,m,Facility-weighted median reported structural height in the bin.,,
+structural_height_q75_m,number,m,Facility-weighted 75th percentile of reported structural height in the bin.,,
+structural_height_min_m,number,m,Observed minimum reported structural height in the bin.,,
+structural_height_max_m,number,m,Observed maximum reported structural height in the bin.,,
+predicted_structural_height_m,number,m,Saved pooled-model structural-height prediction evaluated at hydraulic_head_median_m.,,

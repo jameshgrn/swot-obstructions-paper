@@ -1,0 +1,23 @@
+column,type,units,description,missing_values,values_or_notes
+obstruction_id,string,identifier,Identifier assigned to each network obstruction in this study.,,
+source_record_id,string,identifier,Original identifier of the retained record in the inventory named in inventory_source.,,Original DL-GROD or GDW identifier. Use inventory_source and source_record_id together to identify the source record.
+inventory_source,string,category,Inventory containing source_record_id.,,"DL-GROD = DL-GROD inventory records; GDW = Global Dam Watch records. This identifies the record inventory, separately from the head or structural-height source."
+hydraulic_head_m,number,m,Median SWOT hydraulic-head estimate retained for this network obstruction.,Blank where no retained SWOT head is available.,measurement_status distinguishes accepted and provisional SWOT estimates. Structural heights are supplied separately.
+head_source,string,category,Source of hydraulic_head_m.,Blank when hydraulic_head_m is blank.,SWOT = satellite hydraulic-head estimate. See measurement_status for acceptance status.
+height_source,string,category,Source of structural_height_m.,,reported_GDW = reported Global Dam Watch structural height used directly and held fixed in the uncertainty simulations. pooled_model = structural height inferred from SWOT hydraulic head using the pooled head-height model.
+height_gdw_id,string,identifier,Global Dam Watch identifier associated with the reported structural height.,Blank when height_source is pooled_model.,For GDW inventory records this equals source_record_id. For DL-GROD records it identifies the matched GDW record supporting structural_height_m.
+country,string,country name,Country assigned to the obstruction for application of the construction-price multiplier.,,
+structural_height_m,number,m,"Reported physical obstruction height, or height inferred with the pooled head-height model, used for removal eligibility and cost prediction.",,height_source identifies reported GDW heights and pooled-model estimates. Cost-model predictor bounds are applied during prediction and do not replace the physical height in this column.
+upstream_area_km2,number,km²,Total upstream watershed area from RiverATLAS upland_skm.,,
+mean_discharge_m3_s,number,m³/s,RiverATLAS mean annual discharge.,,
+road_density_m_per_km2,integer,m/km²,"RiverATLAS rdd_mk_uav: road length per area, averaged over the total upstream watershed. RiverATLAS v1.0 attribute ID-A05.",,
+riveratlas_flow_variability_ratio,number,dimensionless,"Ratio of the RiverATLAS maximum to minimum monthly discharge values, with the source preparation's recorded flow-floor treatment.",,
+construction_multiplier_central,number,dimensionless,Country construction-price multiplier that converts common-price model predictions to 2020 market U.S. dollars.,,
+predicted_removal_cost_usd_2020,number,2020 market USD,Central prediction of total obstruction-removal cost in 2020 market U.S. dollars.,,
+structure_type,string,category,"Structure category of the retained source record, including the recorded class corrections.",,"Dam, Low-head Dam, or Lock. Accepted SWOT records use the same corrected classification as measurements.csv. Other records retain their source category with consistent capitalization."
+subnetwork_id,string,identifier,SWORD v17c globally unique connected-component identifier for the matched reach.,,"Reaches in a connected component are linked by channel connections. Values come from SWORD's subnetwork_id field, which differs from its older network field."
+focal_gain (g_i),number,global DCI fraction,Global river-length-weighted DCI gain from removing this obstruction alone.,,
+focal_gain_rank,integer,rank,"Global rank by focal gain, with one indicating the largest gain.",,
+measurement_status,string,category,"Status of the retained SWOT hydraulic-head estimate, or a GDW height record where no SWOT estimate is retained.",,"accepted_SWOT = accepted measurement (20,536). provisional_SWOT = provisional estimate retained only for network analyses (543). GDW_record = reported GDW structural height without a retained SWOT estimate (602), regardless of inventory_source."
+snapped_node_id,string,identifier,SWORD v17c node matched to the obstruction. Raw inventory coordinates are retained separately.,,
+reach_id,string,identifier,Matched SWORD v17c reach identifier in the adopted graph.,,

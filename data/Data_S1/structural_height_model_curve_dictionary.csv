@@ -1,0 +1,5 @@
+column,type,units,description,missing_values,values_or_notes
+hydraulic_head_m,number,m,Saved hydraulic-head grid value.,,
+predicted_structural_height_m,number,m,Central structural-height prediction from the pooled model.,,
+height_lower_m,number,m,Lower bound of the fixed-fit nominal 90% prediction band for structural height.,,
+height_upper_m,number,m,Upper bound of the fixed-fit nominal 90% prediction band for structural height.,,

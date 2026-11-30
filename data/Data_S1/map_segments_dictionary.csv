@@ -1,0 +1,6 @@
+column,type,units,description,missing_values,values_or_notes
+segment_id,string,identifier,Map-segment identifier in the Figure 3 source table.,,
+reach_id,string,identifier,SWORD v17c reach identifier.,,
+subnetwork_id,string,identifier,SWORD v17c globally unique connected-component identifier for the matched reach.,,
+fragment_id,string,identifier,Connected-fragment identifier with retained obstructions present.,,
+fragment_length_km,number,km,"Physical total length of the fragment, repeated across its member segment rows.",,Not a per-segment length. Do not sum across segment rows.

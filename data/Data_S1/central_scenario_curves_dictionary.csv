@@ -1,0 +1,5 @@
+column,type,units,description,missing_values,values_or_notes
+height_threshold_m,number,m,"Structural-height cutoff separating the two removal programs, in meters.",,Below-threshold removal uses height < cutoff. At-or-above removal uses height >= cutoff.
+recovery_below_pct,number,% of G_all,Central connectivity recovery from removing obstructions below height_threshold_m.,,"Percentage of the central global all-open recoverable gain, G_all."
+recovery_at_or_above_pct,number,% of G_all,Central connectivity recovery from removing obstructions at or above height_threshold_m.,,"Percentage of the central global all-open recoverable gain, G_all."
+removal_cost_usd_2020,number,2020 market USD,Central total modeled cost of removing obstructions below height_threshold_m.,Above 40 m: unreported.,

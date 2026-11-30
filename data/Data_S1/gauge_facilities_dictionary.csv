@@ -1,0 +1,8 @@
+column,type,units,description,missing_values,values_or_notes
+facility_id,string,identifier,Facility identifier shared with the acquisition table.,,
+dl_grod_id,string,identifier,Original DL-GROD identifier.,,
+acquisition_count,integer,count,Number of matched SWOT-gauge acquisitions at the facility.,,
+mean_absolute_error_m,number,m,Mean absolute error across the facility's matched acquisitions.,,
+median_absolute_error_m,number,m,Median absolute error across the facility's matched acquisitions.,,"Median of acquisition-level absolute errors, not the absolute difference between the two median heads."
+gauge_head_median_m,number,m,Median gauge head over the facility's matched acquisitions.,,
+swot_head_median_m,number,m,Median SWOT head over the facility's matched acquisitions.,,

@@ -1,0 +1,7 @@
+column,type,units,description,missing_values,values_or_notes
+height_band_m,string,m,"Structural-height interval added to the removal program, in meters.",,Lower boundary inclusive and upper boundary exclusive. <2 denotes heights below 2 m.
+recovery_share_pct,number,%,Added connectivity recovery as a percentage of recovery from removing all obstructions below 40 m.,,Difference between median cumulative recovery shares at the band's endpoints.
+cost_share_pct,number,%,Added removal cost as a percentage of the cost of removing all obstructions below 40 m.,,Difference between median cumulative cost shares at the band's endpoints.
+recovery_cost_share_ratio,number,dimensionless,recovery_share_pct divided by cost_share_pct.,,Calculated from the displayed shares.
+recovery_cost_share_ratio_p05,number,dimensionless,Fifth percentile of the incremental recovery-share/cost-share ratio across joint realizations.,,Ratios calculated within each realization.
+recovery_cost_share_ratio_p95,number,dimensionless,95th percentile of the incremental recovery-share/cost-share ratio across joint realizations.,,Ratios calculated within each realization.

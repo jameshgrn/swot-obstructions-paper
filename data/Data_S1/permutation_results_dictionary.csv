@@ -1,0 +1,4 @@
+column,type,units,description,missing_values,values_or_notes
+hydrography,string,hydrography label,River network used for the permutation result.,,SWORD | MHV_SWORD_extent | MHV_full_basins
+permutation_id,integer,index,Identifier of the shuffled-height experiment within the hydrography.,,0-4999
+balance_height_m,number,m,Height threshold where below-threshold and at-or-above-threshold connectivity gains are closest for the permutation.,,

@@ -1,0 +1,2 @@
+# Preserve release bytes for checksums in every Git checkout.
+* -text

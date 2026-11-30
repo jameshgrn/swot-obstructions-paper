@@ -1,0 +1,9 @@
+column,type,units,description,missing_values,values_or_notes
+hydrography,string,hydrography label,River network used for the comparison.,,SWORD | MHV_SWORD_extent | MHV_full_basins
+obstruction_count,integer,count,Number of retained obstruction records used in the comparison.,,
+network_length_km,number,km,Total mapped channel length.,,
+balance_height_m,number,m,Structural-height threshold where below-threshold and at-or-above-threshold connectivity gains balance.,,
+recovery_below_7_6_m_pct,number,% of network G_all,Connectivity recovery from removing obstructions below 7.6 m.,,
+recovery_below_40_m_pct,number,% of network G_all,Connectivity recovery from removing obstructions below 40 m.,,
+recovery_share_below_15_of_below_40,number,fraction,Below-15 m connectivity recovery divided by below-40 m connectivity recovery.,,
+cost_share_below_15_of_below_40,number,fraction,Below-15 m removal cost divided by below-40 m removal cost.,,

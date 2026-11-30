@@ -1,0 +1,7 @@
+column,type,units,description,missing_values,values_or_notes
+obstruction_share_pct,number,%,"Cumulative percentage of obstructions, ranked separately by head or focal gain from largest to smallest.",,Heads and focal gains use separate rankings and populations.
+head_share_pct,number,%,Percentage of summed hydraulic head carried by the highest-head obstructions at obstruction_share_pct.,,
+focal_gain_share_pct,number,%,Percentage of summed single-obstruction focal gain (g_i) carried by the highest-gain obstructions at obstruction_share_pct.,,
+head_share_p05_pct,number,%,Fifth percentile of head_share_pct across saved pass resamples at obstruction_share_pct.,,
+head_share_p50_pct,number,%,Median of head_share_pct across saved pass resamples at obstruction_share_pct.,,
+head_share_p95_pct,number,%,95th percentile of head_share_pct across saved pass resamples at obstruction_share_pct.,,

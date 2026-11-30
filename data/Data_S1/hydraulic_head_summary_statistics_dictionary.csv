@@ -1,0 +1,7 @@
+column,type,units,description,missing_values,values_or_notes
+metric,string,quantity label,Summary statistic named by the row.,,
+units,string,unit label,"Unit of estimate, p05, p50 and p95.",,"m, %, dimensionless."
+estimate,number,row-specific,Statistic calculated from the reported hydraulic-head estimates.,,
+p05,number,row-specific,Fifth percentile of the statistic across saved pass resamples.,,
+p50,number,row-specific,Median of the statistic across saved pass resamples.,,
+p95,number,row-specific,95th percentile of the statistic across saved pass resamples.,,

@@ -1,0 +1,10 @@
+column,type,units,description,missing_values,values_or_notes
+record_id,string,identifier,Record identifier in the source evidence or calibration table.,,
+facility_id,string,identifier,Facility identifier used to group repeated height-calibration records.,,
+calibration_source,string,dataset label,Source dataset for the calibration or held-out test record.,,
+hydraulic_head_m,number,m,Hydraulic head paired with the reported structural height.,,
+structural_height_m,number,m,Reported structural height used as the held-out target.,,
+validation_repeat,integer,index,Identifier of the repeated facility-held-out validation test.,,Values 0–4.
+height_lower_m,number,m,Lower bound of the nominal 90% structural-height prediction interval.,,
+height_upper_m,number,m,Upper bound of the nominal 90% structural-height prediction interval.,,
+within_interval,boolean,flag,"Whether reported structural height is within the prediction bounds, including the endpoints.",,
