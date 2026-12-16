@@ -1,12 +1,9 @@
 # Hydraulic-head measurement source
 
-These files disclose the core algorithms used to prepare the study's SWOT
-hydraulic-head measurements, retained-pass uncertainty and gauge comparisons.
-They accept supplied tables or database paths. Importing them does not download
-observations, run an extraction, fit a model or write scientific results.
-The companion repository's `reproduce.py` continues to start from released
-processed inputs. This source archive is separate from that small executable
-workflow.
+These modules calculate SWOT hydraulic heads, resample the retained passes
+and compare the estimates with gauge observations. They take tables or
+database paths as inputs. The central reproduction script, `reproduce.py`,
+uses the processed measurements.
 
 | File | Method |
 | --- | --- |
@@ -15,7 +12,6 @@ workflow.
 | `river_profiles.py` | RiverSP quality masks, nearest retained nodes, signed subtraction, same-family geometry recovery, Prior recovery and RiverSP-up/Observed-down SQL |
 | `screening.py` | Symmetric single-node support, finite-slope checks, one-round MAD, source-rung selection and record gates |
 | `prior_lakes.py` | The study's HALF wrapper and fixed-Prior hybrid acceptance |
-| `prior_lakes_as_used.py` | Exact as-used MAD helper retained explicitly for source audit |
 | `hybrid_tailwater.py` | Downstream fitted-support primitives and fixed-Prior/RiverSP time pairing |
 | `observed_pairs.py` | Direction-verified, same-acquisition LakeSP Observed pairs |
 | `observed_geometry.py` | Native Observed polygons to boundary-projection and upstream/downstream corridor labels |
@@ -26,15 +22,8 @@ workflow.
 | `head_resampling.py` | Exact retained-pass resampling of each median using independent obstruction random streams |
 | `gauge_validation.py` | Timestamp matching, acquisition/facility errors and fixed estimator-weight comparison |
 
-The Python functions and SQL expressions were selected from the source used for
-the measurements. Packaging removes command-line orchestration, private input
-locations, plotting and diagnostic file writes. Some orchestration blocks are
-now functions with explicit table arguments. The numerical masks, thresholds,
-selection rules, interpolation, resampling and seeds are retained. The default
-MAD row attachment and empty-result interfaces are corrected as described below.
-Original
-intermediate field names are kept to make the algorithms traceable. The released
-Data S1 dictionaries define the public field names.
+The functions use intermediate field names. The Data S1 dictionaries
+define the columns in the released tables.
 
 ## Observation and geometry inputs
 
@@ -48,12 +37,10 @@ DuckDB schema with `reaches`, `nodes` and `reach_geometries`. Its geometry query
 uses spatial SQL functions. Inventory and node identifiers must retain their
 exact values when preparing these inputs.
 
-The fixed 317-row river-pool identity table is supplied as
-`river_pool_identities.csv`. It contains only `dl_grod_id` and `lake_reach_id`,
-both identifiers. Pass its path to
-`apply_frozen_pool_identity_current_geometry`; no earlier head values are used.
-The function verifies adjacency in the supplied current SWORD topology, with
-lake-context hybrid routing taking precedence.
+`river_pool_identities.csv` pairs each of 317 `dl_grod_id` values with a
+`lake_reach_id`. Pass its path to `apply_frozen_pool_identity_current_geometry`.
+The function checks reach adjacency in SWORD v17c. Hybrid routing takes
+precedence for obstructions in a lake context.
 
 `river_profiles.river_passes(observations, geometry)` expects the product fields
 named in `RIVER_PASSES_SQL`, including raw/smoothed WSE, their quality flags,
@@ -67,15 +54,14 @@ The masks are R1 (`core_smooth`), R2 (`raw_recovery`), R3 (`legacy`) and R4
 (`dark_water`). R3 uses raw WSE and the legacy quality screen defined in
 `RIVER_PASSES_SQL`. `choose_selected_rungs` allows R3 when the selected R1/R2
 median is below 0.1 m, with at least three retained passes in both that rung and
-R3. No accepted measurement in the released reporting cohort uses the `legacy`
-tier. Its presence in the source preserves the original fallback logic.
+R3. None of the accepted measurements used R3.
 
 `tailwater_routes.long_tailwater_support` follows the mapped downstream main
 route beyond the immediate 2.5 km corridor, with defaults of
-32,890.06432765915 m and 96 reach traversals. These are the retained search
-limits, not a distance chosen by the observed head. This extended support can
-inform provisional network estimates; it does not make them accepted SWOT
-measurements. The public `measurement_status` field distinguishes those groups.
+32,890.06432765915 m and 96 reach traversals. The search limits are
+independent of hydraulic head. This extended search supplies provisional
+network estimates. The `measurement_status` field distinguishes provisional
+estimates from accepted SWOT measurements.
 
 The other SQL constants can be evaluated with `query_frames(sql, **frames)`.
 Their required relations are explicit in the SQL:
@@ -114,18 +100,16 @@ in local AEQD coordinates. The 500 m label supplies `corridor_side_500m`.
 original source-feature occurrence order. Native feature input tables contain
 `source_path`, `obs_id` and geometry WKB; matched rows also contain obstruction
 ID, `leverd_annex`, inventory coordinates and source identity. These geometry
-steps do not use WSE to determine direction. The full raw polygons and SWORD
-geometry are external observations, not hidden direction masks.
-
-The inherited normal-snap corridor routine includes the entire snapped reach in
-both unions, so features confined to that reach can be labeled `spans_both`.
-That corridor behavior is unchanged.
+steps use the source polygons and SWORD geometry to determine direction
+independently of WSE. Both corridor unions include the entire snapped
+reach in the normal-snap routine. A feature confined to that reach can
+therefore receive the label `spans_both`.
 
 The family sequence is RiverSP profile, fixed-Prior/RiverSP hybrid, river pool,
 eligible saved alternative family, Observed/Observed, then guarded
 RiverSP-up/Observed-down. Recovery fills unavailable coverage and does not replace
-an already measured record because of its head value. Previously retained
-duplicate representatives take precedence over new fill-only records.
+an existing measurement based on its head value. In a duplicate group,
+the selected representative takes precedence over a record added to fill a gap.
 
 Same-SWORD-node decisions are supplied in `shared_node_actions.csv`, covering
 263 reviewed nodes. `shared_nodes.collapse_shared_nodes` retains the record with
@@ -133,10 +117,10 @@ the most usable passes, prefers a Dam when support is tied, and then chooses the
 lowest DL-GROD ID. Its one reviewed exception retains DL-GROD 21903 at node
 41301100770024. The action table includes the four initially ambiguous nodes
 that remain uncollapsed at this stage. `later_shared_node_actions.csv` supplies
-the additional decisions for newly admitted measurements, and `survivor`
-contains their ranking rule. The eventual reporting cohort also requires that
-a retained measurement supplies the selected network head; Data S1's
-`network_obstructions.csv` and `measurements.csv` expose that final linkage.
+the additional decisions, and `survivor` records the ranking rule. Each
+reported measurement must supply the selected network head. The
+`network_obstructions.csv` and `measurements.csv` tables in Data S1 link the
+selected measurements to the network.
 For `collapse_shared_nodes`, membership rows use `snapped_node_id_split`,
 `dl_grod_id`, `drop_count`, `type` and `median_drop_m_split`; the measurement
 frame supplies eligible `dl_grod_id` values. The action CSV is its evidence
@@ -173,18 +157,15 @@ accepted downstream RiverSP support within one hour. The `make_hybrid_passes`
 function combines these fixed-identity and source-quality decisions with the
 one-round temporal screen.
 
-The default `prior_lakes.mad_one_round` preserves every original acquisition,
-including repeated heads and duplicate input index labels. It attaches the
-one-round statistics by row position. The diagnostic columns `mad_center_m`,
-`mad_m` and `mad_input_count` are missing on rows outside the accepted, finite
-input to this screen. The exact as-used head-value join is
-preserved in `prior_lakes_as_used.mad_one_round`, because repeated heads could
-multiply rows in that original helper. For an explicit audit of the original
-hybrid calculation, pass that helper to
-`make_hybrid_passes(fresh, hybrid, mad_filter=prior_lakes_as_used.mad_one_round)`.
-The supplied processed data include this correction. Calling this helper alone
-does not regenerate the dependent models or network results. See the
-[Data S1 processing note](../../data/Data_S1/README.md#processing-version).
+For each obstruction, `prior_lakes.mad_one_round` calculates the median
+and median absolute deviation (MAD) from accepted acquisitions with finite
+hydraulic heads. Each acquisition contributes once, even when heads are
+identical. The function assigns the statistics by row position and
+preserves duplicate input index labels. Rows outside the screen have
+missing `mad_center_m`, `mad_m` and `mad_input_count` values.
+
+The [Data S1 measurements](../../data/Data_S1/README.md#measurement-and-network-datasets)
+report the median hydraulic head across retained passes.
 
 ## Reviewed local replacements
 
@@ -193,7 +174,7 @@ Three small tables make the study-specific choices explicit:
 | Table | Contents |
 | --- | --- |
 | `reviewed_river_pairs.csv` | The 26 reviewed DL-GROD IDs and their fixed upstream/downstream SWORD node IDs |
-| `reviewed_pool_acquisitions.csv` | The six selected Prior acquisitions at two sites, fixed downstream elevations and approved Observed feature IDs |
+| `reviewed_pool_acquisitions.csv` | Six selected Prior acquisitions at two sites, fixed downstream elevations and matched Observed feature IDs |
 | `reviewed_pool_components.csv` | Source-native Observed WSE, WSE uncertainty, WSE spread, area and quality for those selected components |
 
 Read every identifier as text. WSE, `wse_u`, `wse_std` and `downstream_wse_m` are
@@ -206,11 +187,10 @@ bracket unchanged and uses only the listed reviewed node pair for the eligible
 same-side cases. It does not search farther when a listed node fails quality.
 Complete series are screened again with the same temporal rule. For pool
 replacement, `coherent_pool_wse` computes the area-weighted mean of the listed
-source components. Subtract the supplied unchanged downstream elevation. These
-are the reviewed local selections, not a global phase-correction procedure.
-The original complete pass series and source-quality rows remain necessary to
-reconstruct each final obstruction median; their absence here is not an
-unspecified selection parameter.
+source components. Subtract the downstream elevation supplied for each
+acquisition. These selections apply only at the listed sites.
+Reconstructing the median for each obstruction requires the full pass
+series and the source quality flags.
 
 ## Uncertainty and validation inputs
 
@@ -219,7 +199,7 @@ signed pass values, the ordered IDs, draw count and stream number. It is the
 exact ordinary bootstrap distribution of each median, evaluated using order
 statistics. The master seed is 20260905. Measurement reporting uses stream 91;
 the structural-height joint workflow uses stream 81. Use the same draw ordering
-across dependent summaries. Negative median draws remain signed at this stage.
+across dependent summaries. Site percentiles in measurements.csv use the signed median draws.
 For nonnegative summed-head reporting they are subsequently clipped at zero,
 without a new 0.1 m acquisition cutoff or redraw-based cohort selection.
 
@@ -254,5 +234,4 @@ SciPy and Shapely. Observed corridor geometry also uses pyproj. Fitted downstrea
 support uses statsmodels. HALF's own
 dependencies are described in its release, including SciPy, statsmodels,
 Matplotlib and joblib. These optional source dependencies are separate from the
-three-package environment used by `reproduce.py`. No full extraction,
-acquisition retrieval or new scientific simulation is run by this archive.
+three-package environment used by `reproduce.py`.

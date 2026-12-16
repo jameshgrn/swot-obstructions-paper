@@ -12,8 +12,8 @@ from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 
 # Stable indices in the full prepared scientific input, not row positions in
-# the filtered public network table. Both connections are open before baseline.
-EXCLUDED = {1961, 19902}
+# the filtered public network table. All three connections are open before baseline.
+EXCLUDED = {1961, 19902, 20381}
 
 @njit(cache=False)
 def find(parent, a):

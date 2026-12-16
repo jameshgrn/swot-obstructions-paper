@@ -12,7 +12,7 @@ from ..models import height_uncertainty as exact
 from .programs import evaluate, curve_cost
 
 MASTER_SEED = 20260905
-EXCLUDED = [1961, 19902]
+EXCLUDED = [1961, 19902, 20381]
 FULL_SLOT_COUNT = 21683
 NAMES = ["measurement", "height_fit", "height_predictive", "inventory", "cost", "joint"]
 

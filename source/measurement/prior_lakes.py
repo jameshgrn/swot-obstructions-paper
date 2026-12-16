@@ -152,7 +152,7 @@ def mad_one_round(frame: pd.DataFrame, accept_col: str) -> pd.DataFrame:
     return out
 
 def make_hybrid_passes(fresh: pd.DataFrame, hybrid: pd.DataFrame, *, mad_filter=mad_one_round) -> pd.DataFrame:
-    """Build hybrid passes, using the corrected row-preserving MAD by default."""
+    """Build hybrid passes with one MAD result per input acquisition."""
     hybrid = hybrid.loc[hybrid.level.eq("L2prime")].copy()
     key = ["selected_prior_lake_id", "prior_granule", "prior_obs_id", "prior_time", "prior_wse"]
     flag_map = fresh[key + ["half_filter_flag", "half_filter_attempt"]].drop_duplicates(key).rename(columns={

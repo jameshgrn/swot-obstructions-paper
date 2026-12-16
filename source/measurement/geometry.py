@@ -89,7 +89,7 @@ def apply_frozen_pool_identity_current_geometry(
     pool = pd.read_csv(pool_targets_path, usecols=["dl_grod_id", "lake_reach_id"])
     pool = pool.drop_duplicates("dl_grod_id")
     if len(pool) != 317:
-        raise RuntimeError("Frozen v1.3 reach-pool identity surface is not 317 unique records")
+        raise RuntimeError("The river-pool table must contain 317 unique DL-GROD IDs")
     out = associations.merge(pool, on="dl_grod_id", how="left", suffixes=("", "_frozen"))
     pool_candidate = out.lake_reach_id.notna()
     current_adjacent = (
@@ -98,7 +98,7 @@ def apply_frozen_pool_identity_current_geometry(
         | out.lake_reach_id.eq(out.rch_id_dn_main)
     )
     if not current_adjacent[pool_candidate].all():
-        raise RuntimeError("A frozen pool identity is not snapped/up-main/down-main in current v17c geometry")
+        raise RuntimeError("A pool reach is outside the snapped reach and its main upstream and downstream neighbors in SWORD v17c")
     selected_pool = pool_candidate & ~out.lake_context_route
     out.loc[selected_pool, "preliminary_branch"] = "riversp_pool"
     out.loc[selected_pool, "pool_reach_id"] = out.loc[selected_pool, "lake_reach_id"]

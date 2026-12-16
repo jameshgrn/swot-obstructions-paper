@@ -83,11 +83,7 @@ def load_height_inputs(input_folder):
     return calibration, models, residuals
 
 def prepare_height_packs(calibration, models, residuals):
-    """Construct fixed-basis bootstrap packs and sorted all-row residual packs.
-
-    This is the original numerical pack construction with input tables supplied
-    directly. The obsolete nearest-100 residual lookup is not constructed.
-    """
+    """Construct fixed-basis bootstrap packs and sorted all-row residual packs."""
     packs, exact_packs = {}, {}
     for iv, variant in enumerate(VARIANTS):
         model = models[variant]

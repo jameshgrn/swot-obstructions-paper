@@ -24,9 +24,9 @@ one obstruction as one removal and keep zero-length routing connections.
 ## Input identity and baseline
 
 The prepared scientific arrays retain 21,683 stable slots. They are not the row
-positions of the 21,681-row public network table. Populate a full physical-height
+positions of the 21,680-row public network table. Populate a full physical-height
 vector by `network_obstructions.csv.obstruction_id`, initializing missing slots
-to `NaN`. Populate costs by that same identifier. Stable indices 1961 and 19902
+to `NaN`. Populate costs by that same identifier. Stable indices 1961, 19902 and 20381
 remain nonfinite and open before baseline, contribute no paid removal, and are
 excluded from permutations. Never remove these indices from an array before
 using its original topology indices. Stable index 4090 is a different retained
@@ -47,7 +47,7 @@ the all-open gain for that exact graph and realization. `curve_cost` uses strict
 source experiments in `NAMES[:4]` order, central heights, and joint heights.
 The output of `scenario_heights` already has this full-slot layout. Configure
 both cost evaluators with target rows in the same stable-ID order, including
-the two permanent-open slots, so `predict(height)` also returns 21,683 prices.
+the three permanent-open slots, so `predict(height)` also returns 21,683 prices.
 The open slots still need finite predictor placeholders and a positive
 construction multiplier in those target rows; their output prices are ignored.
 Permanent opens are masked before either evaluator is called. Their predicted
@@ -154,9 +154,3 @@ The country polygons are
 See the input schema and the study's data-source citations for versions and
 scientific definitions. Original source-dataset rights and terms remain in
 force; the repository's original-data license does not replace them.
-
-Packaging changes are limited to explicit inputs, local imports, removal of
-project-specific filesystem/administration code, disabling JIT cache writes,
-and one neutral metadata-column name. Numerical kernels retain their original
-logic. Thin orchestration adapters expose the original scenario ordering and
-pairing without the authors' batch scheduler or file-replay machinery.

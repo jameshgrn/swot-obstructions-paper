@@ -11,20 +11,20 @@ longitude,number,degrees east,Source-reported or documented obstruction longitud
 coordinate_note,string,text,Source and location qualifications for the reported coordinates.,,
 structure_type,string,category,Structure type described by the project evidence.,,
 removal_year,integer,year,Reported year of obstruction removal.,,
-removal_note,string,text,Source and qualifications for the completed removal.,,
+removal_note,string,text,Evidence about the extent of removal and any remaining structures.,,
 structural_height_m,number,m,Structural height used in the removal-cost model.,,
-height_imputed,boolean,flag,Whether structural_height_m uses a value imputed in the source dataset.,,
+height_imputed,boolean,flag,Whether structural_height_m uses a value imputed in the source dataset.,,This flag identifies source imputations only. See height_note for qualifications on the underlying measurement.
 height_note,string,text,Source and qualifications for structural_height_m.,,
-cost_status,string,category,"Financial status reported by the source, including actual/completed cost, approximate cost, budget or engineering estimate. Completed physical removal does not imply a final itemized expenditure.",,
-cost_scope,string,text,Activities and project members covered by the reported amount.,,
+cost_status,string,category,Type of amount reported for the project. “Reported project cost” means the source gives an amount without identifying it as final expenditure.,,"The category summarizes the reported amount. See cost_scope and cost_note for budgets, grants, contracts and qualifications specific to the source."
+cost_scope,string,text,"Work and structures covered by the reported amount, where known.",,
 reported_project_barrier_count,integer,count,Number of barriers or structures reported for the source project.,,
-reported_project_cost,number,reported currency,Source-reported project cost before currency and price-year conversion; reported_currency identifies the currency.,,
+reported_project_cost,number,reported currency,"Reported amount in the original currency, summed where reported component amounts form one estimate.",,Records sharing a total repeat it. Count the total once per cost_observation_id. See cost_note for the component amounts or conflicting estimates.
 reported_currency,string,currency code or name,Currency in which the source amount was reported.,,
-conversion_price_year,integer,year,Year used to place the reported cost on the 2020 USD conversion basis.,Blank: conversion year is not established.,May be a documented proxy; see price_year_is_proxy and price_year_note.
-project_total_usd_2020_market,number,2020 market USD,Reported project total converted to the common 2020 market-dollar basis.,,
+conversion_price_year,integer,year,"Price year used to convert a reported amount to 2020 dollars, or estimate year for a cost already expressed in 2020 dollars.",,This can differ from removal or payment dates. See price_year_note for the basis of the year.
+project_total_usd_2020_market,number,2020 market USD,Source amount or combined total in 2020 market U.S. dollars before allocation.,,Multiply by cost_allocation_share for the record cost. Some structures in the original project fall outside this table.
 project_id,string,identifier,Removal-project identifier shared by related cost records.,,
 allocation_note,string,text,Additional qualification of cost allocation or represented project members.,Blank: no additional recorded allocation qualification.,
-cost_allocation_share,number,fraction,Fraction of the reported cost assigned to this record.,,
+cost_allocation_share,number,fraction,Fraction of the project amount assigned to this record. The fitting weight is given separately.,,
 record_cost_market_usd_2020,number,2020 market USD,"Reported or allocated record cost in 2020 market U.S. dollars, retaining cost_status. Amounts may be completed-project costs, budgets or engineering estimates.",,
 construction_price_level_multiplier,number,dimensionless,"Country construction-price multiplier relative to the United States (United States = 1), used to convert between market and common-price costs.",,
 record_cost_common_prices_usd_2020,number,2020 common-price USD,"Record cost adjusted to a common construction-price basis for model fitting, expressed in 2020 U.S. dollars.",,
@@ -40,6 +40,6 @@ source_reference,string,reference,Bibliographic reference to the source document
 source_urls,string,URL list,Web or document locations retained for the source evidence.,,
 source_locator,string,source locator,"Page, section, table or other location of the evidence within the source.",,
 source_quote,string,quoted text,Source passage retained to document the reported project fact.,,
-cost_note,string,text,Additional qualification of the reported cost or its source.,Blank: no additional recorded cost qualification.,
-price_year_is_proxy,boolean,flag,Whether conversion_price_year is a proxy for an unreported financial price year.,Blank: proxy status is not established.,
+cost_note,string,text,Additional qualification of the reported cost or its source.,Blank means no additional qualification is recorded for this amount.,
+price_year_is_proxy,boolean,flag,"Whether a documented proxy, such as the year of completion, stands in for an unspecified price year.",Blank means that proxy status is undetermined.,true indicates a documented proxy. See price_year_note.
 price_year_note,string,text,Evidence and qualification for the selected conversion year.,,

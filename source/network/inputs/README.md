@@ -29,9 +29,9 @@ before calling `engine.scenario` or `programs.evaluate` directly. For
 `uncertainty.source_and_joint_curves`, keep the full height vectors and cost
 evaluators in stable-ID order and supply `unit_ids=units`; that adapter maps
 both heights and prices after full-slot cost prediction. Unit 19902 is already absent from the local
-`units` mapping; index 1961 must still be open before baseline. The local graph
+`units` mapping; indices 1961 and 20381 must still be open before baseline. The local graph
 therefore has 21,682 cuts while the retained paid/permutation population has
-21,681 obstructions. Do not filter the topology by row number.
+21,680 obstructions. Do not filter the topology by row number.
 
 The MHV graphs contain 208 auxiliary zero-length accounting connections for
 obstructions without native MHV support. These preserve membership and paid
@@ -86,5 +86,4 @@ random stream even after permanent-open units are omitted.
 
 The topology files derive from SWORD and MERIT Hydro Vector. Source references and
 their retained third-party rights are described in the parent source README
-and the study's Data S1 README. No old heights, currency multipliers or prices
-should be obtained from any earlier source snapshot.
+and the study's Data S1 README.

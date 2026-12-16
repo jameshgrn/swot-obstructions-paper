@@ -4,16 +4,6 @@ Supporting data for *Reconnecting global rivers requires more than removing smal
 
 This folder contains 32 data tables and 32 matching data dictionaries, all in CSV format. Each dictionary has the same base filename as its data table, followed by `_dictionary.csv`. The dictionaries define the columns, units, missing values and categorical labels. This README describes what each table contains and how the tables relate to one another.
 
-## Processing version
-
-This snapshot includes the November 30, 2026 correction to repeated-head handling
-in the Prior-lake MAD filter: repeated head values no longer multiply input rows.
-Pass counts and median heads, reporting uncertainty, structural-height fits and
-their dependent connectivity and removal-cost results have been recalculated
-using the same source observations, selections and methods. The monetary training
-data, fitted cost model and cost-validation results are unchanged. These tables
-and the accompanying code form one matched processing version.
-
 ## Reading the files
 
 Files use UTF-8 and standard CSV quoting. Read identifiers as text. An empty field is missing or inapplicable, whereas zero is a value. Boolean fields use `true` and `false`. The literal `infinite` in river-system ratio summaries has the meaning described under that table.
@@ -38,7 +28,7 @@ The Methods in the accompanying paper describe measurement selection, model fitt
 
 ### Measurement and network datasets
 
-The network combines 20,536 accepted SWOT measurements, 543 provisional SWOT
+The network combines 20,535 accepted SWOT measurements, 543 provisional SWOT
 estimates and 602 reported-height records. Of the 602 `GDW_record` rows, 418
 originate in the GDW inventory and 184 in DL-GROD. Thus `GDW_record` describes the
 height/measurement status, while `inventory_source` describes the record's
@@ -48,9 +38,9 @@ population.
 [measurements.csv](measurements.csv) · [dictionary](measurements_dictionary.csv)  
 [network_obstructions.csv](network_obstructions.csv) · [dictionary](network_obstructions_dictionary.csv)
 
-`measurements.csv` contains 20,536 accepted SWOT hydraulic-head estimates, one row per obstruction. Each head is a median across retained passes. The table includes identifiers, location, pass count, resampling uncertainty and `head_estimator`, whose categories follow the accompanying Methods.
+`measurements.csv` contains 20,535 accepted SWOT hydraulic-head estimates, one row per obstruction. Each head is a median across retained passes. At each site we resampled the retained passes with replacement 2,000 times. We kept the sign of each resampled median when calculating the site percentiles. A negative lower limit means that some resamples gave a higher water surface downstream than upstream. The 0.1 m threshold applies to the observed site median. We excluded Cannonsville Reservoir (DL-GROD 6780) from the measurement and network datasets because two of the four passes sampled the wrong upstream water body. The two remaining passes fell short of the three required for a site estimate. The table includes identifiers, location, pass count, resampling uncertainty and `head_estimator`, whose categories follow the accompanying Methods.
 
-`network_obstructions.csv` contains 21,681 obstruction units used in the connectivity and removal-cost analyses. For accepted SWOT records, `structure_type` matches the category in `measurements.csv`. Hydraulic heads are accepted SWOT measurements or provisional estimates, as indicated by `measurement_status`. `GDW_record` identifies the 602 obstructions with reported GDW structural heights and no retained SWOT estimate, regardless of `inventory_source`. Their hydraulic-head fields are blank. `height_source` is `reported_GDW` for reported heights used directly and `pooled_model` for heights inferred from SWOT hydraulic head. `height_gdw_id` identifies the GDW record for each reported height and is blank for pooled-model estimates. Cost-model bounds are applied during prediction. The table retains the physical heights, central removal-cost predictions, river attributes and single-obstruction connectivity gains. `focal_gain (g_i)` is the increase in global river-length-weighted DCI from removing one obstruction while all other retained obstructions remain closed. It is stored as a DCI fraction. Multiply by 100 to obtain global DCI percentage points.
+`network_obstructions.csv` contains 21,680 obstruction units used in the connectivity and removal-cost analyses. For accepted SWOT records, `structure_type` matches the category in `measurements.csv`. Hydraulic heads are accepted SWOT measurements or provisional estimates, as indicated by `measurement_status`. `GDW_record` identifies the 602 obstructions with reported GDW structural heights and no retained SWOT estimate, regardless of `inventory_source`. Their hydraulic-head fields are blank. `height_source` is `reported_GDW` for reported heights used directly and `pooled_model` for heights inferred from SWOT hydraulic head. `height_gdw_id` identifies the GDW record for each reported height and is blank for pooled-model estimates. Cost-model bounds are applied during prediction. The table retains the physical heights, central removal-cost predictions, river attributes and single-obstruction connectivity gains. `focal_gain (g_i)` is the increase in global river-length-weighted DCI from removing one obstruction while all other retained obstructions remain closed. It is stored as a DCI fraction. Multiply by 100 to obtain global DCI percentage points.
 
 `obstruction_id` is the identifier assigned to each network obstruction in this study. `source_record_id` is the original inventory identifier, used together with `inventory_source` (`DL-GROD` or `GDW`). `subnetwork_id` is SWORD v17c's globally unique connected-component identifier for the matched reach ([SWORD variable definitions](https://zenodo.org/records/22259077)).
 
@@ -123,6 +113,8 @@ structural_height_validation_summary.csv summarizes nominal 90% prediction-inter
 
 ## Hydraulic-head summaries
 
+For sums of hydraulic head and shares of those sums, each negative resampled median contributes zero. The site intervals in measurements.csv use the signed medians.
+
 ### Hydraulic-head histogram
 
 [hydraulic_head_histogram.csv](hydraulic_head_histogram.csv) · [dictionary](hydraulic_head_histogram_dictionary.csv)
@@ -133,7 +125,7 @@ hydraulic_head_histogram.csv contains the bin counts and pointwise resampling qu
 
 [head_and_gain_concentration.csv](head_and_gain_concentration.csv) · [dictionary](head_and_gain_concentration_dictionary.csv)
 
-head_and_gain_concentration.csv contains 501 positions on the cumulative curves in Figure 2B. All six columns use percentages. Heads and focal gains are ranked separately from largest to smallest. The head curve uses 20,536 measurement records, while the focal-gain curve uses 21,681 network records. A shared obstruction_share_pct refers to these separate rankings, not the same set of obstructions.
+head_and_gain_concentration.csv contains 501 positions on the cumulative curves in Figure 2B. All six columns use percentages. Heads and focal gains are ranked separately from largest to smallest. The head curve uses 20,535 measurement records, while the focal-gain curve uses 21,680 network records. A shared obstruction_share_pct refers to these separate rankings, not the same set of obstructions.
 
 head_share_pct uses the reported head estimates. The three head-share quantiles summarize the saved pass resamples at each position on the curve.
 
@@ -209,9 +201,15 @@ Cost per recovery point is calculated within each simulation before calculating 
 
 [removal_cost_records.csv](removal_cost_records.csv) · [dictionary](removal_cost_records_dictionary.csv)
 
-This table contains the 691 removal-cost records used to fit the model. Each row is a cost record, and related records share a project_id. All records describe completed removals. The removal_note field retains scope qualifications. The height_imputed flag identifies source-imputed heights, described in height_note with citations retained in source_urls. Reported amounts have different financial statuses, as recorded in cost_status. Cost scope and additional source limitations are recorded in cost_scope and cost_note.
+The table contains 690 records from 592 projects used to fit the removal-cost model. Related records share a `project_id`. For the 581 records from the USGS compilation, we used its removal classifications with corrections to individual records. The other 109 records come from additional sources. Some projects left parts of the structures in place. The `removal_note` field describes the available evidence. The `height_imputed` flag identifies heights imputed by the source. See `height_note` for other qualifications.
 
-conversion_price_year records the year used for cost conversion. price_year_is_proxy marks documented proxy years, whose basis is described in price_year_note. Blank fields are missing or inapplicable.
+Reported costs included project expenditures, estimates, budgets and contract awards. Some project totals included associated restoration work. The fields `cost_status`, `cost_scope` and `cost_note` describe the type and scope of each amount as far as the sources allow. A budget gives planned spending and a contract award gives the agreed price for specified work. Neither establishes the final payment. The USGS compilation does not consistently separate the costs of demolition and other work. A blank `cost_note` means there is no additional qualification for that amount.
+
+The 598 monetary observations are identified by `cost_observation_id`. Project members may have separate reported costs or share a single total. Where records share a total, the same amount appears on each row. Count it once per monetary observation. For example, the two USGS amounts for Elwha and Glines Canyon sum to USD 325 million. We allocated the combined amount in 2020 dollars between the dams in proportion to structural height.
+
+Multiply `project_total_usd_2020_market` by `cost_allocation_share` to obtain `record_cost_market_usd_2020`. Shares can sum to less than one when only some project members appear in this table. The `fitting_weight` determines how much the record contributes to the fit.
+
+The `conversion_price_year` field gives the year used to adjust a reported amount to 2020 prices. For amounts already expressed in 2020 dollars by USGS, it gives the estimate year or the proxy described in `price_year_note`. This year can differ from the removal or payment year. A value of `true` in `price_year_is_proxy` identifies a documented proxy, such as the year work ended. A blank means the proxy status is undetermined.
 
 source_reference gives the bibliographic reference to each source document or dataset. Separate cost and height sources are labeled where applicable. n.d. means that the document’s publication date is not established. It does not refer to the removal year or the year used for cost conversion. source_urls and source_locator identify the documents and relevant passages.
 
@@ -241,13 +239,13 @@ Responses for structural height and mean annual discharge are constrained to be 
 
 [cost_validation_predictions.csv](cost_validation_predictions.csv) · [dictionary](cost_validation_predictions_dictionary.csv)
 
-cost_validation_predictions.csv contains 3,658 held-out predictions used in Figure S2B–E. Costs are in 2020 market U.S. dollars. Reported costs are the reported or allocated record amounts used as validation targets.
+cost_validation_predictions.csv contains 3,652 held-out predictions used in Figure S2B–E. Costs are in 2020 market U.S. dollars. Reported costs are the reported or allocated record amounts used as validation targets.
 
 validation_scheme has three values:
 
 - us_benchmark: 93 predictions from the reconstructed U.S. benchmark based on Duda et al.'s public code (Figure S2B).
-- external_projects: 110 predictions with each of 87 external projects held out in turn (Figure S2C and E).
-- project_grouped_cross_validation: 3,455 predictions from five repeats of ten-fold project-grouped cross-validation across 691 records (Figure S2D).
+- external_projects: 109 predictions with each of 86 external projects held out in turn (Figure S2C and E).
+- project_grouped_cross_validation: 3,450 predictions from five repeats of ten-fold project-grouped cross-validation across 690 records (Figure S2D).
 
 Use record_id to link to removal_cost_records.csv. A record can appear in more than one scheme or repeat. validation_scheme, record_id and validation_repeat together identify a prediction. validation_fold identifies the held-out fold or project within the scheme. Other cost-record attributes, including structural height and construction-price multiplier, are available through that link. evaluation_weight is the weight used for weighted validation diagnostics and differs from the final-model fitting_weight. Headline unweighted accuracy metrics do not use evaluation_weight.
 
@@ -259,7 +257,7 @@ To reproduce the black median points in Figure S2D, select project_grouped_cross
 
 [cost_project_omission_sensitivity.csv](cost_project_omission_sensitivity.csv) · [dictionary](cost_project_omission_sensitivity_dictionary.csv)
 
-cost_project_omission_sensitivity.csv contains 435 saved results for 87 external cost-evidence projects at five structural-height thresholds: 2, 7.6, 15, 20 and 40 m. Each row compares the total global below-threshold removal cost using the full fitted model with the cost using a model fitted without the named project's cost records. Central structural heights and the removal program are held fixed. Costs are in 2020 market USD. cost_change_pct is 100 times (leave-project-out cost divided by full-fit cost minus one). Positive values indicate higher projected cost after the project is excluded from fitting. omitted_project_id matches project_id in the removal-cost records.
+cost_project_omission_sensitivity.csv contains 430 saved results for 86 external cost-evidence projects at five structural-height thresholds: 2, 7.6, 15, 20 and 40 m. Each row compares the total global below-threshold removal cost using the full fitted model with the cost using a model fitted without the named project's cost records. Central structural heights and the removal program are held fixed. Costs are in 2020 market USD. cost_change_pct is 100 times (leave-project-out cost divided by full-fit cost minus one). Positive values indicate higher projected cost after the project is excluded from fitting. omitted_project_id matches project_id in the removal-cost records.
 
 ### Removal cost and connectivity recovery
 
@@ -281,7 +279,7 @@ Removal costs describe the below-threshold program and are in 2020 market USD. C
 
 [program_cost_per_recovery_point.csv](program_cost_per_recovery_point.csv) · [dictionary](program_cost_per_recovery_point_dictionary.csv)
 
-program_cost_per_recovery_point.csv contains the cost-per-recovery summaries in Table S3 for removals below five structural-height thresholds. p05, p50 and p95 are the fifth percentile, median and 95th percentile across 2,000 joint simulations.
+`program_cost_per_recovery_point.csv` gives cumulative cost per percentage point of connectivity recovery for the five structural-height thresholds used in Table S3. Table S3 reports removal counts, total costs and sensitivity to omitting individual projects. The cumulative ratios are provided here. Table S4 gives incremental ratios for successive height bands. The fields `p05`, `p50` and `p95` give the fifth percentile, median and 95th percentile across 2,000 joint simulations.
 
 Within each simulation, total removal cost is divided by connectivity recovery expressed in percentage points of global all-open recoverable gain, G_all. The ratio is calculated before its quantiles. Values are in 2020 market U.S. dollars per percentage point of global recoverable connectivity.
 
@@ -350,7 +348,7 @@ hydrography_comparison.csv contains the central estimates for the three river ne
 
 SWORD is the mapped reference river network. MHV_SWORD_extent is MERIT Hydro Vector restricted to the connected channel extent spanning the matched SWORD positions. MHV_full_basins includes all mapped MHV channels in the same 3,948 basins touched by SWORD.
 
-The same 21,681 obstruction records, structural-height estimates and predicted removal costs were used in all three networks. The 208 records without native MHV channel support contributed zero modeled MHV return and remained included in costs when selected.
+The same 21,680 obstruction records, structural-height estimates and predicted removal costs were used in all three networks. The 208 records without native MHV channel support contributed zero modeled MHV return and remained included in costs when selected.
 
 Recovery percentages use each network's own G_all, the gain from opening all retained obstructions relative to the all-blocked network. The two share fields are stored as fractions: below-15 m recovery divided by below-40 m recovery, and below-15 m cost divided by below-40 m cost.
 
@@ -377,6 +375,8 @@ The tables combine measurements and results from this study with the datasets be
 
 ### River networks and attributes
 
+- Natural Earth. [Admin 0 – Countries, 1:50 million](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/). We used the combined boundary of the 27 European Union member states to select obstructions and clip river lengths.
+
 - Gearon, J. H., et al. (2026). *SWOT River Database (SWORD), version v17c*. Zenodo. [Dataset and variable definitions](https://zenodo.org/records/22259077). Companion description: Altenau, E. H., et al. (2021), The Surface Water and Ocean Topography (SWOT) Mission River Database (SWORD): A global river network for satellite data products, [doi:10.1029/2021WR030054](https://doi.org/10.1029/2021WR030054).
 - Linke, S., et al. (2019). Global hydro-environmental sub-basin and river reach characteristics at high spatial resolution. *Scientific Data*, 6, 283. [doi:10.1038/s41597-019-0300-6](https://doi.org/10.1038/s41597-019-0300-6). RiverATLAS v1.0 attribute definitions are in the [RiverATLAS catalog](https://data.hydrosheds.org/file/technical-documentation/RiverATLAS_Catalog_v10.pdf). Road density is `rdd_mk_uav`, the upstream-watershed average in meters of road per square kilometer, attribute ID-A05.
 - Yamazaki, D., et al. (2019). MERIT Hydro: A high-resolution global hydrography map based on latest topography dataset. [doi:10.1029/2019WR024873](https://doi.org/10.1029/2019WR024873).
@@ -384,6 +384,8 @@ The tables combine measurements and results from this study with the datasets be
 - Wade, J., et al. (2025). Bidirectional translations between observational and topography-based hydrographic data sets: MERIT-Basins and the SWOT River Database (SWORD). [doi:10.1029/2024WR038633](https://doi.org/10.1029/2024WR038633).
 
 ### Gauge and structural-height records
+
+- U.S. Geological Survey. *USGS Water Data for the Nation*. [doi:10.5066/F7P55KJN](https://doi.org/10.5066/F7P55KJN). The Sumner Dam gauges supplied the water levels for 13 acquisition comparisons.
 
 - U.S. Army Corps of Engineers. (2026). *Corps Water Management System (CWMS)*. [CWMS](https://www.hec.usace.army.mil/cwms/).
 - U.S. Army Corps of Engineers. (2026). *National Inventory of Dams*.
@@ -394,7 +396,7 @@ The tables combine measurements and results from this study with the datasets be
 
 - Duda, J., Johnson, R. C., Jensen, B. L., Wagner, E. J., Richards, K. B., and Wieferich, D. J. (2023). *Compilation of cost estimates for dam removal projects in the United States*. U.S. Geological Survey data release. [doi:10.5066/P9G8V371](https://doi.org/10.5066/P9G8V371).
 - World Bank. (2025). World Development Indicators: [Consumer price index, FP.CPI.TOTL](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL), and [official exchange rate, PA.NUS.FCRF](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/PA.NUS.FCRF).
-- World Bank. (2024). *International Comparison Program 2021: Construction Price Level Index*. [ICP construction price-level data](https://api.worldbank.org/v2/sources/90/country/all/series/1501200/classification/PX.WL/time/YR2021?format=json).
+- World Bank. [International Comparison Program data](https://www.worldbank.org/en/programs/icp/data). Construction price level indices for 2017 and 2021. The World Bank data identifiers are source `90`, series `1501200`, classification `PX.WL` and years `YR2017` and `YR2021`.
 
 Additional project sources and their financial and physical qualifications accompany the individual cost records. Country price adjustments follow the source data and procedure cited in the accompanying Methods.
 

@@ -3,9 +3,6 @@
 Data and code for **Reconnecting global rivers requires more than removing small
 barriers**, by J. H. Gearon, T. M. Pavelsky and G. E. Grant.
 
-The manuscript is unpublished. Paper and archive identifiers will be added when
-available.
-
 ## Contents
 
 | Files | Contents |
@@ -51,21 +48,20 @@ prepared inputs and dependencies beyond the three reproduction packages.
 Generating measurements or fitting models requires the inputs described there;
 the reproduction command uses processed data and saved results.
 
-The [measurement guide](source/measurement/README.md) documents the MAD fixes
-and preserved as-used routine. [Data S1](data/Data_S1/README.md#processing-version)
-records the processing version, definitions and limitations. Full satellite and
-geographic archives, intermediate bootstrap arrays and publication artwork are
-not bundled.
+The [measurement guide](source/measurement/README.md) describes how each
+acquisition enters the hydraulic-head estimate. The [Data S1 guide](data/Data_S1/README.md#reading-the-files)
+defines the table fields and units. The archive excludes the full satellite and
+geographic datasets, intermediate bootstrap arrays and publication artwork.
 
 Hydraulic head and structural height are distinct. Removal costs are first-order
 model estimates in 2020 market U.S. dollars. Recovery is relative to opening all
-retained obstructions. The EU
-reconnection scenario does not establish free-flowing-river status.
+retained obstructions. The EU reconnection scenario does not establish
+free-flowing-river status.
 
 ## Citation and reuse
 
-See [CITATION.cff](CITATION.cff) for citation metadata. Cite the paper and archived
-release when available; deposit a versioned snapshot before publication.
+Cite the paper and the version of the data and code you used.
+[CITATION.cff](CITATION.cff) gives the authors, title and release version.
 Code uses the [MIT license](LICENSE). Original data use [CC BY 4.0](DATA_LICENSE.md),
 subject to the listed third-party terms.
 

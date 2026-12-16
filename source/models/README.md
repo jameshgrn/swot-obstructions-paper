@@ -1,9 +1,9 @@
 # Model methods source
 
-This directory archives the custom structural-height and removal-cost methods
-used for the paper. It is separate from the small `analysis/` modules and
-`reproduce.py`, which apply saved parameters and replay saved results. Importing
-these files does not fit a model, draw a bootstrap, download data or write results.
+These modules fit and evaluate the structural-height and removal-cost models.
+The central script `reproduce.py` uses the routines in `analysis/` to apply
+saved parameters and summarize the results. Importing the modules does
+not run a fit or simulation, download data or write files.
 
 | File | Method |
 | --- | --- |
@@ -25,9 +25,9 @@ The height fit uses a prepared calibration table with `record_id`, `facility`,
 `source`, `head_m`, `height_m` and saved `outer_fold` labels. The primary fit gives
 each facility total weight one. The equal-source and Wisconsin-omitted alternatives
 are separate sensitivities. Point-model tuning uses four facility folds. Out-of-fold
-residuals use the prepared five outer folds. Interval evaluation needs the saved
-fit/calibration/test facility ledger and its split-specific fits. Those tests are
-reused development evaluation, not an independent final validation claim.
+residuals use the prepared five outer folds. Interval evaluation uses the saved
+fit, calibration and test sets and the fits for each split. Model development
+used these same splits, so the coverage estimates describe internal validation.
 
 Program queries clamp to fitted head support. Residual weights use all eligible
 donor rows, a Gaussian bandwidth of 0.35 in natural-log head, and inverse retained
@@ -53,73 +53,64 @@ saved = json.loads((folder / "height_validation_models.json").read_text())
 predictions, coverage = height_workflows.evaluate_saved_splits(calibration, ledger, saved)
 ```
 
-`height_workflows.fit_and_cross_validate(calibration, models)` accepts the same
-loaded model dictionary. That call performs fitting and tuning. Required model
-fields, calibration columns, row counts and outer-fold labels are checked before
-its first fit. The earlier `pooled_head_only_all` full-model key and repeat-to-model
-validation dictionaries remain accepted.
+`height_workflows.fit_and_cross_validate(calibration, models)` checks the
+model fields, calibration columns, row counts and outer-fold labels before
+fitting and tuning. It accepts the model dictionary returned above or the
+`pooled_head_only_all` key for the full fit. Validation accepts dictionaries
+that map each repeat to its model.
 
 Cost fitting requires the prepared common-price response, original project IDs,
 five predictor fields, construction multipliers, full reference table and complete
 monetary-weight ledger. `cost_weighting.configure(reference, ledger)` installs
-the recorded normalization wrappers explicitly. Shared allocated totals retain
-their complete membership denominators, including nonfitting members; selecting a
-training subset or repeated project copies changes only the one common scale.
-`classify` is preserved as evidence-processing source. It additionally requires
-the complete-membership JSON, financial-basis JSON and pre-filter programme-
-membership CSV named in that routine. Those source-evidence context files are
-not bundled here. Fitting and project bootstraps use the supplied fixed ledger
-and do not call `classify`.
+the normalization rules. The denominator for a shared cost includes all
+members, even those outside the fitting sample. The normalization factor
+depends on the training sample and the number of times each project appears.
+
+The `classify` routine needs two additional JSON files describing project
+membership and financial evidence, plus a CSV of project membership before
+filtering. The release omits those files. Fitting and project bootstraps
+read the supplied weights directly and do not call `classify`.
 
 `cost_tuning.configure(run_root, project_root)` expects `evidence/candidate_fit.csv`,
 `evidence/monetary_observation_weights.csv`, `protocol.json`, and `split_maps/tasks.csv`.
 Each task also needs its original `training.csv`, `heldout.csv` and
 `inner_assignments.csv`. It uses five repeated ten-fold inner assignments, 25
 candidate penalties and the one-standard-error rule. The prepared task set has
-50 outer validation tasks, 87 additional-source project holdouts, one U.S.
+50 outer validation tasks, 86 additional-source project holdouts, one U.S.
 benchmark and one full-data fit.
 `inputs.materialize_cost_inputs(destination, input_folder)` restores these exact
 prepared tables and maps into a new directory, preserving task membership and row
 order. The compressed maps use numeric record indices linked to the supplied
-record-ID order and load with `allow_pickle=False`. The decoder is included in
-full. `run_configured_task` is an explicit fitting operation,
-separate from the reader-facing reproduction command.
-In its completion record, `model_path` is relative to the configured `run_root`;
-`model_path_base` records `run_root`. Resolve it as `run_root / result["model_path"]`.
-The run directory may be outside `project_root`.
+record-ID order and load with `allow_pickle=False`.
+`run_configured_task` fits the model for the selected task.
+Resolve the saved model path as `run_root / result["model_path"]`. The
+`model_path_base` field identifies `run_root`, which can be outside
+`project_root`.
 
-`FastCandidate(fit, target, alphas, draw)` samples complete projects with the original
-seed stream, counts repeated copies in weight normalization, and uses the supplied
-selected penalties. Constructing it fits models and is intentionally outside
-`reproduce.py`. `CentralA11Evaluator(bundle, target, deployment)` applies a supplied
-saved ensemble without fitting; `cost_uncertainty.deployment` supplies its small
-local dependency namespace. A sampled physical height is used unchanged for
-eligibility and as the height supplied to bounded cost prediction. Construction
-multipliers apply once. No monetary anchor or residual smearing is introduced.
+`FastCandidate(fit, target, alphas, draw)` resamples complete projects,
+counts repeated copies when normalizing weights and fits models with the
+supplied penalties. The central script uses saved fits. For a supplied
+ensemble, the evaluator in `cost_uncertainty.py` applies the fit to new
+heights. Use `cost_uncertainty.deployment` for its dependencies. The same
+sampled structural height determines removal eligibility and enters bounded
+cost prediction. Construction multipliers apply once. Predictions have
+no monetary anchor or residual smearing adjustment.
 
-The manuscript's age-predictor diagnostic used an earlier 596-record U.S.
-population, with 257 complete-age records. The current removal-cost fitting
-table contains 585 U.S. records, including 581 from Duda. These counts describe
-different analysis populations. The age diagnostic is not regenerated by the
-central reproduction command.
+The age analysis used 596 U.S. records, of which 257 had complete age data.
+The removal-cost model used 585 U.S. records, including 581 from Duda et al.
+The central reproduction command omits the separate age analysis.
 
-The numerical routines are extracted from the study's original implementations.
-Package imports and explicit input configuration replace project-local paths.
-Selected larger-driver statement blocks are wrapped with arguments and returned
-tables, comments about development history are omitted, and Numba disk caching is
-disabled. No numerical model, tuning rule, weight rule or random-stream formula is
-changed. The included minimal native fitting table retains every field used by the
-fitter, its original row order and original numeric tokens. It omits historical
-prediction and annotation columns. Input unpacking does not reproduce the raw
-inventory assembly, cost-source extraction or numerical runtime automatically.
+The fitting table preserves the row order and numeric precision of the
+model inputs. The fitting routines require prepared data. The user must
+obtain the original inventories and cost sources separately to reconstruct
+those inputs.
 
 The fitting code uses NumPy, pandas, SciPy, scikit-learn and threadpoolctl. The
 continuous-head simulation kernel also uses Numba. These are source-method
 dependencies, separate from the three packages needed by `reproduce.py`. The
 cost fits were recorded with Python 3.11.6, NumPy 2.4.4, pandas 3.0.2, SciPy 1.17.1
-and scikit-learn 1.8.0. Exact historical height fitting/simulation also depends on
-its recorded numerical runtime and prepared inputs. The physical simulation
+and scikit-learn 1.8.0. Reproducing the height fits and simulations requires
+the corresponding runtime and prepared inputs. The physical simulation
 runtime used Python 3.10.14, NumPy 2.0.2, pandas 2.2.3 and Numba 0.60.0. Numba
 is optional for importing these sources, but calling the compiled ECDF kernel
-without it raises an explicit error. No new fitting or simulation was performed
-when assembling this archive.
+without it raises an explicit error.
