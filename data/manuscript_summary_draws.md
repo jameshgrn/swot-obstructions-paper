@@ -22,4 +22,4 @@ than 217. The central below-7.6 m count is 87 and differs from the joint median.
 lies within the crossing interval of the supplied 0.1 m curves, and reports the
 5th percentile, median and 95th percentile of these columns in `summary.json`.
 NumPy's default linear quantile interpolation gives balance heights of
-18.001, 23.001 and 25.69525 m, and below-7.6 m counts of 82, 86 and 90.
+18.001, 23.001 and 25.68645 m, and below-7.6 m counts of 82, 86 and 90.
