@@ -77,7 +77,7 @@ Each task also needs its original `training.csv`, `heldout.csv` and
 `inner_assignments.csv`. It uses five repeated ten-fold inner assignments, 25
 candidate penalties and the one-standard-error rule. The prepared task set has
 50 outer validation tasks, 86 additional-source project holdouts, one U.S.
-benchmark and one full-data fit.
+benchmark and one full-data fit. The U.S. benchmark has 429 training records and 93 test records. Green Lane Dam is excluded from training because the test set includes Spanglers Mill Dam, the other member of project YBC001.
 `inputs.materialize_cost_inputs(destination, input_folder)` restores these exact
 prepared tables and maps into a new directory, preserving task membership and row
 order. The compressed maps use numeric record indices linked to the supplied
