@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the accompanying paper and this version of the data and code."
 title: "Data and code for Reconnecting global rivers requires more than removing small barriers"
 type: software
-version: 0.4.2
-date-released: 2026-12-16
+version: 0.4.3
+date-released: 2026-12-17
 repository-code: "https://github.com/jameshgrn/swot-obstructions-paper"
 url: "https://github.com/jameshgrn/swot-obstructions-paper"
 authors:

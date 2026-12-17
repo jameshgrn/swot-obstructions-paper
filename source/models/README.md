@@ -96,7 +96,7 @@ sampled structural height determines removal eligibility and enters bounded
 cost prediction. Construction multipliers apply once. Predictions have
 no monetary anchor or residual smearing adjustment.
 
-The age analysis used 596 U.S. records, of which 257 had complete age data.
+The age analysis used the 581 U.S. records from Duda et al., of which 257 had complete age data.
 The removal-cost model used 585 U.S. records, including 581 from Duda et al.
 The central reproduction command omits the separate age analysis.
 

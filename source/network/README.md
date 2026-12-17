@@ -144,7 +144,7 @@ with its spatial extension, GeoPandas, Shapely and pyproj. No dependencies are
 installed or geographic data fetched by importing these modules.
 
 The SWORD source is version v17c:
-[Gearon et al., SWORD release](https://zenodo.org/records/22259077).
+[Gearon et al., SWORD release](https://zenodo.org/records/23870877).
 The alternative hydrographies use MERIT Hydro Vector as described by
 [Lin et al. (2019)](https://doi.org/10.1029/2019WR025287),
 [Yamazaki et al. (2019)](https://doi.org/10.1029/2019WR024873), and the
